@@ -178,7 +178,6 @@ REGISTER_I2C_PCI_DETECTOR("Gigabyte AORUS GeForce RTX 5090 MASTER ICE",         
 /*---------------------------------------------------------*\
 |  AMD GPUs                                                 |
 \*---------------------------------------------------------*/
-REGISTER_I2C_PCI_DETECTOR("Gigabyte Radeon RX 5600 XT GAMING OC",                      DetectGigabyteRGBFusion2GPUControllers, AMD_GPU_VEN, AMD_NAVI10_DEV,            GIGABYTE_SUB_VEN,   GIGABYTE_RX5600XT_GAMING_OC_SUB_DEV,            0x47);
 REGISTER_I2C_PCI_DETECTOR("Gigabyte Radeon RX 5600 XT GAMING OC",                      DetectGigabyteRGBFusion2GPUControllers, AMD_GPU_VEN, AMD_NAVI10_DEV,            GIGABYTE_SUB_VEN,   GIGABYTE_RX5600XT_GAMING_OC_SUB_DEV,            0x48);
 REGISTER_I2C_PCI_DETECTOR("Gigabyte Radeon RX 5600 XT GAMING OC",                      DetectGigabyteRGBFusion2GPUControllers, AMD_GPU_VEN, AMD_NAVI10_DEV,            GIGABYTE_SUB_VEN,   GIGABYTE_RX5600XT_GAMING_OC_SUB_DEV,            0x55);
 REGISTER_I2C_PCI_DETECTOR("Gigabyte Radeon RX 5600 XT GAMING OC",                      DetectGigabyteRGBFusion2GPUControllers, AMD_GPU_VEN, AMD_NAVI10_DEV,            GIGABYTE_SUB_VEN,   GIGABYTE_RX5600XT_GAMING_OC_SUB_DEV,            0x62);

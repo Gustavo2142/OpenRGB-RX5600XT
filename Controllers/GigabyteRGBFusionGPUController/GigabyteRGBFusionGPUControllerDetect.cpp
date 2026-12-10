@@ -21,9 +21,27 @@
 
 bool TestForGigabyteRGBFusionGPUController(i2c_smbus_interface* bus, unsigned char address)
 {
-    if(bus->info.pci_vendor == AMD_GPU_VEN && !is_amd_gpu_i2c_bus(bus))
+    if(bus->info.pci_vendor == AMD_GPU_VEN)
     {
-        return false;
+        if(!is_amd_gpu_i2c_bus(bus))
+        {
+            return false;
+        }
+
+        const int read_sz = 4;
+        int pktsz = read_sz;
+        uint8_t data_pkt[4] = { 0xAB, 0x00, 0x00, 0x00 };
+        uint8_t data_readpkt[read_sz] = {};
+
+        int res = bus->i2c_write_block(address, sizeof(data_pkt), data_pkt);
+        if(res < 0)
+        {
+            return false;
+        }
+
+        res = bus->i2c_read_block(address, &pktsz, data_readpkt);
+        LOG_INFO("[%s] AMD probe at 0x%02X (res=%d): 0x%02X 0x%02X 0x%02X 0x%02X", GIGABYTEGPU_CONTROLLER_NAME, address, res, data_readpkt[0], data_readpkt[1], data_readpkt[2], data_readpkt[3]);
+        return(res >= 0 && data_readpkt[0] == 0xAB);
     }
 
     bool pass = false;

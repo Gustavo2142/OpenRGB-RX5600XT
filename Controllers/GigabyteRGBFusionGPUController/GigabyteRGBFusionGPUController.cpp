@@ -10,6 +10,7 @@
 \*---------------------------------------------------------*/
 
 #include "GigabyteRGBFusionGPUController.h"
+#include "pci_ids.h"
 
 RGBFusionGPUController::RGBFusionGPUController(i2c_smbus_interface* bus, rgb_fusion_dev_id dev, std::string dev_name)
 {
@@ -40,6 +41,13 @@ std::string RGBFusionGPUController::GetDeviceName()
 
 void RGBFusionGPUController::SetColor(unsigned char red, unsigned char green, unsigned char blue)
 {
+    if(bus->info.pci_vendor == AMD_GPU_VEN)
+    {
+        uint8_t pkt[4] = { RGB_FUSION_GPU_REG_COLOR, red, green, blue };
+        bus->i2c_write_block(dev, sizeof(pkt), pkt);
+        return;
+    }
+
     bus->i2c_smbus_write_byte(dev, RGB_FUSION_GPU_REG_COLOR);
     bus->i2c_smbus_write_byte(dev, red);
     bus->i2c_smbus_write_byte(dev, green);
@@ -59,6 +67,13 @@ void RGBFusionGPUController::SetColor(unsigned char red, unsigned char green, un
 
 void RGBFusionGPUController::SetMode(unsigned char mode, unsigned char speed, unsigned char brightness)
 {
+    if(bus->info.pci_vendor == AMD_GPU_VEN)
+    {
+        uint8_t pkt[4] = { RGB_FUSION_GPU_REG_MODE, mode, speed, brightness };
+        bus->i2c_write_block(dev, sizeof(pkt), pkt);
+        return;
+    }
+
     bus->i2c_smbus_write_byte(dev, RGB_FUSION_GPU_REG_MODE);
     bus->i2c_smbus_write_byte(dev, mode);
     bus->i2c_smbus_write_byte(dev, speed);
@@ -78,6 +93,13 @@ void RGBFusionGPUController::SetMode(unsigned char mode, unsigned char speed, un
 
 void RGBFusionGPUController::Save()
 {
+    if(bus->info.pci_vendor == AMD_GPU_VEN)
+    {
+        uint8_t pkt[4] = { RGB_FUSION_GPU_REG_SAVE, 0x00, 0x00, 0x00 };
+        bus->i2c_write_block(dev, sizeof(pkt), pkt);
+        return;
+    }
+
     bus->i2c_smbus_write_byte(dev, RGB_FUSION_GPU_REG_SAVE);
     bus->i2c_smbus_write_byte(dev, 0x00);
     bus->i2c_smbus_write_byte(dev, 0x00);
